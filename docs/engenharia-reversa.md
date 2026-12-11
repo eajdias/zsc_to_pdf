@@ -8,16 +8,16 @@
 
 - `LaudoView.exe` 5.0.0.106, Delphi + FastReport VCL embutido
   (`frxExportPDF`/`TfrxPDFFile` no binário).
-- Corpus: 13 `.ZSC` em `Zscan7\Reports` (pacientes de teste:
-  "Adelson Santiago dos Santos", "Italo Vale Viana").
+- Corpus: 13 `.ZSC` em `Zscan7\Reports` (dados de teste locais,
+  não versionados).
 
 ## Caminho que funcionou
 
 1. **UPX unpack** (UPX 5.2.1): `LaudoView.exe` → `LaudoView_unpacked.exe`.
 2. **Ghidra headless + script PyGhidra** via shell: análise completa do
    binário Delphi com strings dos serializadores XML em minutos (~84s).
-   Os serializadores decompilados ficaram em `C:\temp\opencode\laudoview\decomp_out\`
-   (`fn_00505418.c`, `fn_00507848.c` — save/load do relatório preparado).
+    Os serializadores decompilados serviram de referência para o mapeamento
+    save/load do relatório preparado.
 3. **Análise do corpus**: os `.ZSC` comprovaram a estrutura real
    (`<report>` sem objetos; template em `sourcepages`; dicionário
    `PageN.ObjName`; `picturecache` 1-based).
@@ -49,9 +49,9 @@
   (o `__init__.py` tem apenas `__version__`); importar com alias.
 - Preview carrega attrs template-style nos objetos rich (`Left/Top/Width`,
   `PropData` próprio) e vence o template nos conflitos de geometria.
-- Nas fotos com 3 colunas (Italo/Adelson), o offset da coluna vem do atributo
+- Nas fotos com 3 colunas do corpus, o offset da coluna vem do atributo
   `l` da PRÓPRIA banda do preview (0/237/474), não de ColWidth do template.
-- Nos templates do Abelardo o `Align=baRight`/`baCenter` precisa ser
+- Nos templates com fotos ancoradas à direita o `Align=baRight`/`baCenter` precisa ser
   recalculado com a largura final do preview (a diferença entre `w` do
   preview e `W` do template transforma a âncora) + clamp por banda
   (embalava foto+legenda quando o conjunto ultrapassa `PRINTABLE_W`).

@@ -7,13 +7,13 @@
 ## 1. Conversão do corpus de referência
 
 ```powershell
-py zsc_to_pdf.py "C:\projetos\privado\zsc_to_pdf\Zscan7\Reports" "C:\projetos\privado\zsc_to_pdf\out"
+py zs_conversor_zsc.py "Zscan7\Reports" "out"
 ```
 
 Sucesso do lote = **zero linhas `FAIL`**. Resumo rápido:
 
 ```powershell
-py zsc_to_pdf.py "<pasta>" "<saida>" *>&1 | Group-Object { $_.Substring(0,3) } | Select-Object Count, Name
+py zs_conversor_zsc.py "<pasta>" "<saida>" *>&1 | Group-Object { $_.Substring(0,3) } | Select-Object Count, Name
 ```
 
 ## 2. Auditoria programática de recorte
@@ -34,7 +34,8 @@ for f in sorted(glob.glob(r"out\*.pdf")):
                     print("ALÉM DA MARGEM", f, pi + 1, [round(v,1) for v in (r.x0,r.y0,r.x1,r.y1)])
 ```
 
-Essa auditoria foi a que provou os recortes do Abelardo (x1 até 620,3pt) e
+Essa auditoria foi a que provou os recortes em um dos lotes do corpus
+(x1 até 620,3pt) e
 ajustou `Align=baRight` + clamp por banda. Rodar SEMPRE depois de mexer em
 geometria do renderer — inspeção visual por amostragem esconde casos raros.
 
@@ -74,9 +75,8 @@ Medidas de referência da captura (janela 1600×900):
 - Borda direita do texto ragged: última linha desenhada ~45pt antes do fim
   da caixa (prova de justificação desligada/margem direita livre).
 
-Scripts de captura/monkey-patch usados ficaram em `C:\temp\` nesta sessão
-(`lv_pw.py`, `ab2.py`, `measure_lv.py`, `fontsize.py`) — histórico, não fazem
-parte do projeto.
+Scripts de captura usados na sessão de validação ficaram fora da árvore
+do projeto — histórico, não fazem parte do projeto.
 
 ## 5. Limites conhecidos da fidelidade
 

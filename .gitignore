@@ -19,3 +19,7 @@ Zscan7/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local AI tooling state (never commit)
+.commandcode/
+.opencode/

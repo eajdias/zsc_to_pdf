@@ -29,8 +29,8 @@ Reverse-engineered format (LaudoView.exe 5.0.0.106 + ZSC corpus analysis):
     - picturecache indexes are 1-based via the preview ImageIndex.
 
 Usage:
-    py zsc_to_pdf.py <file.ZSC> [out.pdf]
-    py zsc_to_pdf.py <folder-with-ZSC> [outFolder]
+    py zs_conversor_zsc.py <file.ZSC> [out.pdf]
+    py zs_conversor_zsc.py <folder-with-ZSC> [outFolder]
 """
 import argparse
 import io
@@ -484,7 +484,7 @@ def convert(path, outpdf=None):
         cv.showPage()
     if not pages:
         cv.showPage()
-    cv.setAuthor("zsc_to_pdf (LaudoView format RE)")
+    cv.setAuthor("zs_conversor_zsc")
     cv.setTitle(Path(path).stem)
     cv.save()
     return outpdf

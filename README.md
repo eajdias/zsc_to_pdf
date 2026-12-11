@@ -1,4 +1,4 @@
-# zsc_to_pdf — Conversor Zscan `.ZSC` → PDF
+# zs_conversor_zsc — Conversor Zscan `.ZSC` → PDF
 
 Conversor de laudos do sistema **Zscan** (arquivos `.ZSC`) para PDF, construído
 por engenharia reversa do `LaudoView.exe` 5.0.0.106 (Delphi + FastReport VCL).
@@ -30,21 +30,21 @@ py -m pip install reportlab pillow striprtf
 ## Como usar
 
 ```
-py zsc_to_pdf.py <entrada> [saída]
+py zs_conversor_zsc.py <entrada> [saída]
 ```
 
 ### Conversão individual
 
 ```powershell
-py zsc_to_pdf.py "C:\laudos\LAUDO.ZSC"              # -> LAUDO.pdf ao lado
-py zsc_to_pdf.py "C:\laudos\LAUDO.ZSC" "C:\pdfs\laudo_italo.pdf"
+py zs_conversor_zsc.py "C:\laudos\LAUDO.ZSC"              # -> LAUDO.pdf ao lado
+py zs_conversor_zsc.py "C:\laudos\LAUDO.ZSC" "C:\pdfs\laudo.pdf"
 ```
 
 ### Conversão em lote
 
 ```powershell
-py zsc_to_pdf.py "C:\laudos"                        # .pdf ao lado de cada .ZSC
-py zsc_to_pdf.py "C:\laudos" "C:\pdfs"              # pasta de saída dedicada
+py zs_conversor_zsc.py "C:\laudos"                        # .pdf ao lado de cada .ZSC
+py zs_conversor_zsc.py "C:\laudos" "C:\pdfs"              # pasta de saída dedicada
 ```
 
 - Processa `*.ZSC`/`*.zsc` da pasta (não recursivo); saída = mesmo nome,
@@ -55,7 +55,7 @@ py zsc_to_pdf.py "C:\laudos" "C:\pdfs"              # pasta de saída dedicada
 ### Como biblioteca
 
 ```python
-from zsc_to_pdf import convert
+from zs_conversor_zsc import convert
 convert(r"C:\laudos\LAUDO.ZSC")        # ou convert(path, "saida.pdf")
 ```
 
@@ -65,18 +65,17 @@ Os laudos de referência ficam em `Zscan7\Reports\` (**não versionados** —
 dados de paciente; ver `.gitignore`). Validar qualquer mudança:
 
 ```powershell
-py zsc_to_pdf.py "Zscan7\Reports" "out"   # 13/13 OK = verde
+py zs_conversor_zsc.py "Zscan7\Reports" "out"   # 13/13 OK = verde
 ```
 
 ## Estrutura
 
 ```
-zsc_to_pdf/
-├── zsc_to_pdf.py     # conversor único (CLI + biblioteca)
-├── docs/             # documentação técnica complementar
-├── Zscan7/           # corpus local de validação (gitignored)
-├── out/              # PDFs gerados (gitignored)
-└── .opencode/memory/ # lições de RE e semânticas (versionado)
+zs_conversor_zsc/
+├── zs_conversor_zsc.py  # conversor único (CLI + biblioteca)
+├── docs/                # documentação técnica complementar
+├── Zscan7/              # corpus local de validação (gitignored)
+└── out/                 # PDFs gerados (gitignored)
 ```
 
 ## Solução de problemas

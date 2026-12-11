@@ -2,7 +2,7 @@
 
 > Documentação da especificação decodificada por engenharia reversa do
 > `LaudoView.exe` 5.0.0.106 + análise do corpus de laudos. O conversor
-> (`zsc_to_pdf.py`) implementa exatamente estas regras.
+> (`zs_conversor_zsc.py`) implementa exatamente estas regras.
 
 ## Estrutura XML
 
@@ -75,7 +75,7 @@ Prioridade (cada atributo, individualmente, do mais forte para o mais fraco):
 A largura da BANDA para alinhamentos (`Align` da def) vem de
 `TfrxMasterData/Width` (default 703,46). Nas bandas de fotos com 3 colunas o
 offset por coluna vem do atributo `l` da própria banda no preview (0/237/474
-no corpus Italo/Adelson).
+no corpus de referência).
 
 ### Alinhamentos (`Align` da definição)
 
@@ -88,7 +88,8 @@ no corpus Italo/Adelson).
 
 Detalhe importante (`w` final ≠ `w` template): o FastReport **recalcula a
 âncora na hora da impressão** com a largura final. O conversor replica isso
-quando o preview NÃO traz `l`/`Left` explícito (fotos do Abelardo: preview
+quando o preview NÃO traz `l`/`Left` explícito (fotos de um dos lotes:
+preview
 `w=196` sobre template `W=160` — sem o recompute a foto saía até 27,7pt do A4).
 
 ### Texto (`mN`)
@@ -125,7 +126,7 @@ Parsing próprio mínimos: `\fcharset0` resolve a fonte da fonttbl, `\b`, `\i`,
 
 ## Peculiaridades conhecidas (não são bugs)
 
-- Legendas com `u=''` são ausência real de dado no preview (lote Adelson).
+- Legendas com `u=''` são ausência real de dado no preview (lote de referência).
 - Erros de digitação dos dados ("Ensdoscopia", "PODÉ") são reproduzidos como
   estão — fidelidade ao arquivo.
 - O LaudoView na apresentação mostra o banner do cabeçalho em roxo/azul (logo
